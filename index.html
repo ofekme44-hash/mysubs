@@ -177,25 +177,63 @@ body{overflow-x:hidden}
 .samsung h1 span{background:none;color:var(--accent)}
 
 /* ---------- Support form ---------- */
-.support{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.fld{margin-bottom:14px}
+.support{position:relative;max-width:760px;margin:0 auto;border-radius:26px;padding:2px;background:linear-gradient(135deg,rgba(91,61,245,.7),rgba(192,38,211,.5),rgba(20,184,166,.45));box-shadow:0 40px 90px -40px rgba(91,61,245,.55)}
+.support>.in{position:relative;background:var(--card);border-radius:24px;padding:28px;overflow:hidden}
+.support>.in::before{content:"";position:absolute;inset:-40% -20% auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,77,255,.18),transparent);pointer-events:none}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-8px 0 26px}
+.badges span{font-size:14px;padding:7px 13px;border-radius:99px;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.topics{border:0;padding:0;margin:0 0 18px}
+.topics legend{font-weight:700;margin-bottom:10px;padding:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:700px){.chips{grid-template-columns:repeat(2,1fr)}}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.chip label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:84px;padding:10px 8px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px;font-weight:600;line-height:1.25;transition:border-color .15s,background .15s,box-shadow .15s}
+.chip label i{font-style:normal;font-size:24px;line-height:1}
+.chip label:hover{border-color:var(--accent)}
+.chip input:checked+label{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.chip input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:15.5px}
+.tip b{display:block;margin-bottom:2px}
+.tip .ic{font-size:22px;line-height:1.2}
+.tip:empty{display:none}
+.fld{margin-bottom:16px}
 .fld label{display:block;font-weight:600;margin-bottom:6px}
 .fld .hint{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
-.fld textarea{min-height:150px;resize:vertical}
-.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-.fld [aria-invalid="true"]{border-color:#e11d48}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;min-height:50px;transition:border-color .15s,box-shadow .15s}
+.fld textarea{min-height:160px;resize:vertical}
+.fld input:focus-visible,.fld textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.fld [aria-invalid="true"]{border-color:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.15)}
+.count{display:block;text-align:end;font-size:13px;color:var(--muted);margin-top:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media (max-width:600px){.two{grid-template-columns:1fr}}
-.support{position:relative}.hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
-.send{font:inherit;font-weight:700;border:0;cursor:pointer;min-height:50px;padding:12px 26px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#5b3df5,#9d2bd0)}
-.send[disabled]{opacity:.6;cursor:wait}
-.small{font-size:14px;color:var(--muted);margin:12px 0 0}
-.status{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600}
+@media (max-width:600px){.two{grid-template-columns:1fr}.support>.in{padding:20px}}
+.hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.sendrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.send{position:relative;font:inherit;font-weight:700;font-size:17px;border:0;cursor:pointer;min-height:54px;padding:12px 30px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#5b3df5,#9d2bd0);box-shadow:0 14px 30px -12px rgba(91,61,245,.8);display:inline-flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .15s}
+.send:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(91,61,245,.9)}
+.send svg{width:20px;height:20px}
+[dir=rtl] .send svg{transform:scaleX(-1)}
+.send[disabled]{opacity:.75;cursor:wait;transform:none}
+.send .spin{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+.send[disabled] .spin{display:inline-block}.send[disabled] svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.small{font-size:14px;color:var(--muted);margin:0}
+.status{margin-top:16px;padding:12px 14px;border-radius:12px;font-weight:600}
 .status:empty{display:none}
-.status.ok{background:rgba(52,211,153,.15);color:var(--good)}
-.status.err{background:rgba(225,29,72,.12);color:#e11d48}
+.status.err{background:rgba(225,29,72,.12);color:#be123c}
 [data-theme=dark] .status.err{color:#fb7185}
+.status.ok{background:rgba(52,211,153,.15);color:var(--good)}
+.done{text-align:center;padding:26px 6px 10px}
+.done[hidden]{display:none}
+.done svg{width:92px;height:92px}
+.done circle{fill:none;stroke:var(--good);stroke-width:4;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .7s ease-out forwards}
+.done path{fill:none;stroke:var(--good);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .45s .55s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:26px;margin:12px 0 6px}
+.done p{color:var(--muted);margin:4px 0}
+.ticket{display:inline-block;margin:12px 0 18px;padding:8px 16px;border-radius:12px;background:var(--soft);font:700 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;direction:ltr}
+.again{font:inherit;font-weight:600;min-height:46px;padding:10px 20px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+[data-motion] .done circle,[data-motion] .done path{stroke-dashoffset:0}
 </style>
 </head>
 <body>
@@ -345,33 +383,39 @@ body{overflow-x:hidden}
 
 <section class="reveal" aria-labelledby="sup-h" id="support">
   <h2 id="sup-h"><span data-l="he">צריך עזרה?</span><span data-l="en">Need help?</span></h2>
-  <p class="sub" data-l="he">שאלה, תקלה, בעיה בתשלום או רעיון לשיפור. נחזור אליך למייל, בדרך כלל תוך כמה ימים.</p>
-  <p class="sub" data-l="en">A question, a bug, a billing issue or an idea. We'll reply by email, usually within a few days.</p>
-  <form class="support" id="supForm" novalidate>
+  <p class="sub" data-l="he">שאלה, תקלה, בעיה בתשלום או רעיון לשיפור. כל פנייה נקראת על ידי אדם אמיתי.</p>
+  <p class="sub" data-l="en">A question, a bug, a billing issue or an idea. Every message is read by a real person.</p>
+  <div class="badges"><span data-l="he">⚡ תשובה בדרך כלל תוך 1–3 ימים</span><span data-l="en">⚡ Usually answered within 1–3 days</span><span data-l="he">🌍 עברית או אנגלית</span><span data-l="en">🌍 Hebrew or English</span><span data-l="he">🔒 המייל שלך לא מפורסם</span><span data-l="en">🔒 Your email stays private</span></div>
+  <div class="support"><div class="in">
+  <form id="supForm" novalidate>
+    <fieldset class="topics"><legend><span data-l="he">במה אפשר לעזור?</span><span data-l="en">What can we help with?</span></legend>
+      <div class="chips"><div class="chip"><input type="radio" name="topic" id="t-question" value="question" data-en="General question" checked><label for="t-question"><i aria-hidden="true">💬</i><span data-l="he">שאלה כללית</span><span data-l="en">General question</span></label></div><div class="chip"><input type="radio" name="topic" id="t-bug" value="bug" data-en="Something's broken"><label for="t-bug"><i aria-hidden="true">🐞</i><span data-l="he">תקלה באפליקציה</span><span data-l="en">Something's broken</span></label></div><div class="chip"><input type="radio" name="topic" id="t-reminders" value="reminders" data-en="Reminders"><label for="t-reminders"><i aria-hidden="true">🔔</i><span data-l="he">תזכורות והתראות</span><span data-l="en">Reminders</span></label></div><div class="chip"><input type="radio" name="topic" id="t-billing" value="billing" data-en="Premium & billing"><label for="t-billing"><i aria-hidden="true">💳</i><span data-l="he">Premium ותשלום</span><span data-l="en">Premium & billing</span></label></div><div class="chip"><input type="radio" name="topic" id="t-account" value="account" data-en="Account & sync"><label for="t-account"><i aria-hidden="true">👤</i><span data-l="he">חשבון וסנכרון</span><span data-l="en">Account & sync</span></label></div><div class="chip"><input type="radio" name="topic" id="t-privacy" value="privacy" data-en="Privacy"><label for="t-privacy"><i aria-hidden="true">🔒</i><span data-l="he">פרטיות</span><span data-l="en">Privacy</span></label></div><div class="chip"><input type="radio" name="topic" id="t-accessibility" value="accessibility" data-en="Accessibility"><label for="t-accessibility"><i aria-hidden="true">♿</i><span data-l="he">נגישות</span><span data-l="en">Accessibility</span></label></div><div class="chip"><input type="radio" name="topic" id="t-idea" value="idea" data-en="Idea"><label for="t-idea"><i aria-hidden="true">💡</i><span data-l="he">רעיון לשיפור</span><span data-l="en">Idea</span></label></div></div></fieldset>
+    <div class="tip" id="tip" aria-live="polite"></div>
     <div class="two">
       <div class="fld"><label for="f-name"><span data-l="he">שם</span><span data-l="en">Name</span></label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="fld"><label for="f-email"><span data-l="he">מייל לתשובה</span><span data-l="en">Email for our reply</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required dir="ltr"></div>
     </div>
-    <div class="fld"><label for="f-topic"><span data-l="he">נושא</span><span data-l="en">Topic</span></label>
-      <select id="f-topic" name="topic">
-        <option value="question" data-he="שאלה כללית" data-en="General question">שאלה כללית</option>
-        <option value="bug" data-he="תקלה באפליקציה" data-en="Something isn't working">תקלה באפליקציה</option>
-        <option value="reminders" data-he="תזכורות והתראות" data-en="Reminders and notifications">תזכורות והתראות</option>
-        <option value="billing" data-he="Premium ותשלום" data-en="Premium and billing">Premium ותשלום</option>
-        <option value="account" data-he="חשבון, סנכרון ומחיקה" data-en="Account, sync and deletion">חשבון, סנכרון ומחיקה</option>
-        <option value="privacy" data-he="פרטיות" data-en="Privacy">פרטיות</option>
-        <option value="accessibility" data-he="נגישות" data-en="Accessibility">נגישות</option>
-        <option value="idea" data-he="רעיון לשיפור" data-en="Idea or suggestion">רעיון לשיפור</option>
-      </select></div>
     <div class="fld"><label for="f-msg"><span data-l="he">ההודעה שלך</span><span data-l="en">Your message</span>
-      <span class="hint" data-l="he">בתקלה כדאי לכתוב מה קרה, ודגם הטלפון.</span><span class="hint" data-l="en">For a bug, tell us what happened and your phone model.</span></label>
-      <textarea id="f-msg" name="message" minlength="10" maxlength="5000" required></textarea></div>
+      <span class="hint" data-l="he">בתקלה כדאי לכתוב מה קרה, מתי, ואת דגם הטלפון.</span><span class="hint" data-l="en">For a bug, tell us what happened, when, and your phone model.</span></label>
+      <textarea id="f-msg" name="message" minlength="10" maxlength="5000" required aria-describedby="f-count"></textarea><span class="count" id="f-count">0 / 5000</span></div>
     <div class="hp" aria-hidden="true"><label>Leave empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
-    <button class="send" type="submit" id="f-send"><span data-l="he">שליחה</span><span data-l="en">Send</span></button>
-    <p class="small" data-l="he">הפרטים משמשים רק כדי לענות לך. פרטים ב<a href="legal.html#privacy-iw">מדיניות הפרטיות</a>.</p>
-    <p class="small" data-l="en">We use these details only to reply to you. See our <a href="legal.html#privacy-en">Privacy Policy</a>.</p>
+    <div class="sendrow">
+      <button class="send" type="submit" id="f-send"><span class="spin" aria-hidden="true"></span><span data-l="he">שליחת הפנייה</span><span data-l="en">Send message</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+      <p class="small" data-l="he">הפרטים משמשים רק כדי לענות לך. <a href="legal.html#privacy-iw">מדיניות הפרטיות</a></p>
+      <p class="small" data-l="en">We use these details only to reply. <a href="legal.html#privacy-en">Privacy Policy</a></p>
+    </div>
     <div class="status" id="f-status" role="status" aria-live="polite"></div>
   </form>
+  <div class="done" id="done" hidden tabindex="-1">
+    <svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="40"/><path d="M28 47l12 12 24-26"/></svg>
+    <h3><span data-l="he">הפנייה התקבלה!</span><span data-l="en">Message received!</span></h3>
+    <p data-l="he">שלחנו אותה לצוות. התשובה תגיע למייל שכתבת.</p><p data-l="en">It's with our team. The reply will go to the email you gave.</p>
+    <div class="ticket" id="ticket"></div>
+    <p class="small" data-l="he">שמור את מספר הפנייה, למקרה שתרצה להתייחס אליה.</p><p class="small" data-l="en">Keep this number in case you want to refer to it.</p>
+    <p style="margin-top:18px"><button type="button" class="again" id="again"><span data-l="he">פנייה נוספת</span><span data-l="en">Send another</span></button></p>
+  </div>
+  </div></div>
 </section>
 </main>
 
@@ -466,14 +510,36 @@ body{overflow-x:hidden}
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',film)}catch(e){}
 
   // ---- Support form ----
-  // Free key from web3forms.com (enter mysubs.support@gmail.com there). It is safe to be public.
-  var KEY='bb4a6178-a1cf-4f72-82c3-cc18cbce9ce3';
+  // 1) Web3Forms (250 a month free)  2) FormSubmit (free, unlimited)  3) the visitor's own email app.
+  // So a message always gets through, even with thousands of them.
+  var KEY='bb4a6178-a1cf-4f72-82c3-cc18cbce9ce3', TO='mysubs.support@gmail.com';
+  // After confirming FormSubmit's email, its random address can replace TO here to hide the email.
+  var FS='https://formsubmit.co/ajax/'+TO;
   var f=document.getElementById('supForm'),out=document.getElementById('f-status'),send=document.getElementById('f-send');
-  var T={he:{name:'נא לכתוב שם.',email:'נא לכתוב כתובת מייל תקינה.',msg:'ההודעה קצרה מדי (לפחות 10 תווים).',wait:'שולח…',ok:'תודה! ההודעה נשלחה. נחזור אליך למייל.',err:'משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב ישירות ל־mysubs.support@gmail.com',soon:'רגע, נשלחה הודעה ממש עכשיו. אפשר לשלוח שוב בעוד דקה.',mail:'נפתחת תוכנת המייל שלך עם ההודעה. נשאר רק ללחוץ שליחה.'},
-         en:{name:'Please enter your name.',email:'Please enter a valid email address.',msg:'The message is too short (at least 10 characters).',wait:'Sending…',ok:'Thanks! Your message was sent. We\'ll reply by email.',err:'Something went wrong. Please try again, or write to mysubs.support@gmail.com',soon:'A message was just sent. You can send another in a minute.',mail:'Your email app is opening with the message. Just press send.'}};
+  var tip=document.getElementById('tip'),cnt=document.getElementById('f-count'),done=document.getElementById('done');
+  var TIPS={
+   question:['❓','לפני ששולחים','Before you write','אולי התשובה כבר מחכה ב<a href="#faq">שאלות הנפוצות</a>.','The answer may already be in the <a href="#faq">FAQ</a>.'],
+   bug:['🛠️','שווה לנסות קודם','Worth trying first','לעדכן את האפליקציה ב־Google Play ולפתוח אותה מחדש. אם זה לא עזר, ספר לנו מה קרה.','Update the app in Google Play and reopen it. If that doesn\'t help, tell us what happened.'],
+   reminders:['🔔','רוב הבעיות נפתרות כאן','Most issues are fixed here','באפליקציה: הגדרות › בריאות התזכורות. שם רואים אם ההתראות או חיסכון הסוללה חוסמים תזכורות.','In the app: Settings › Reminder health shows if notifications or battery saving block reminders.'],
+   billing:['💳','ביטול או שחזור Premium','Cancel or restore Premium','ביטול: Google Play › תשלומים ומינויים › מינויים. שחזור: באפליקציה, מסך Premium › שחזור רכישות.','Cancel: Google Play › Payments & subscriptions › Subscriptions. Restore: in the app, Premium › Restore purchases.'],
+   account:['👤','מחיקת חשבון','Deleting your account','אפשר למחוק בעצמך: הגדרות › חשבון › מחיקת חשבון, או ב<a href="delete-account.html">דף מחיקת החשבון</a>.','You can do it yourself: Settings › Account › Delete account, or on the <a href="delete-account.html">delete account page</a>.'],
+   privacy:['🔒','איזה מידע נשמר','What we keep','הכול מפורט ב<a href="legal.html#privacy-iw">מדיניות הפרטיות</a>.','It\'s all in the <a href="legal.html#privacy-en">Privacy Policy</a>.'],
+   accessibility:['♿','נגישות','Accessibility','ספר לנו מה קשה לך להשתמש בו, ונשפר. גם <a href="legal.html#accessibility-iw">הצהרת הנגישות</a> כאן.','Tell us what\'s hard to use and we\'ll improve it. See also the <a href="legal.html#accessibility-en">accessibility statement</a>.'],
+   idea:['💡','אנחנו אוהבים רעיונות','We love ideas','כל רעיון נקרא. רעיונות טובים נכנסים לגרסאות הבאות.','Every idea is read, and good ones make it into future versions.']};
+  function topic(){var c=f.querySelector('input[name=topic]:checked');return c||f.querySelector('input[name=topic]')}
+  function showTip(){var t=TIPS[topic().value],h=he();tip.innerHTML='<span class="ic" aria-hidden="true">'+t[0]+'</span><div><b>'+(h?t[1]:t[2])+'</b>'+(h?t[3]:t[4])+'</div>';}
+  f.querySelectorAll('input[name=topic]').forEach(function(r){r.addEventListener('change',showTip)});
+  document.addEventListener('langchange',showTip);showTip();
+  function count(){cnt.textContent=f.message.value.length+' / 5000'}
+  f.message.addEventListener('input',count);count();
+  var T={he:{name:'נא לכתוב שם.',email:'נא לכתוב כתובת מייל תקינה.',msg:'ההודעה קצרה מדי (לפחות 10 תווים).',err:'לא הצלחנו לשלוח. בדוק את החיבור ונסה שוב, או כתוב ישירות ל־'+TO,soon:'רגע, נשלחה פנייה ממש עכשיו. אפשר לשלוח שוב בעוד דקה.',mail:'נפתחת תוכנת המייל שלך עם ההודעה. נשאר רק ללחוץ שליחה.'},
+         en:{name:'Please enter your name.',email:'Please enter a valid email address.',msg:'The message is too short (at least 10 characters).',err:'We couldn\'t send it. Check your connection and try again, or write to '+TO,soon:'A message was just sent. You can send another in a minute.',mail:'Your email app is opening with the message. Just press send.'}};
   function t(k){return T[he()?'he':'en'][k]}
   function say(k,cls){out.className='status '+(cls||'');out.textContent=t(k);}
+  function post(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw 0;return j})})}
   var last=0;
+  try{last=+localStorage.getItem('supLast')||0}catch(e){}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var n=f.name.value.trim(),m=f.email.value.trim(),x=f.message.value.trim(),bad=null;
@@ -482,18 +548,24 @@ body{overflow-x:hidden}
     if(bad){bad[0].setAttribute('aria-invalid','true');say(bad[1],'err');bad[0].focus();return;}
     if(f.botcheck.checked)return;
     if(Date.now()-last<60000){say('soon','err');return;}
-    var topic=f.topic.options[f.topic.selectedIndex].getAttribute('data-en');
-    var info='Topic: '+topic+'\nLanguage: '+(he()?'Hebrew':'English')+'\nBrowser: '+navigator.userAgent;
-    if(KEY.indexOf('YOUR_')===0){
-      location.href='mailto:mysubs.support@gmail.com?subject='+encodeURIComponent('[Support] '+topic)+'&body='+encodeURIComponent(x+'\n\n— '+n+' ('+m+')');
-      say('mail','ok');return;}
-    send.disabled=true;say('wait');
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:KEY,subject:'[My Subscriptions] '+topic+' — '+n,from_name:'My Subscriptions website',name:n,email:m,replyto:m,message:x,details:info,botcheck:''})})
-    .then(function(r){return r.json()}).then(function(j){
-      if(j&&j.success){last=Date.now();f.reset();say('ok','ok');}else say('err','err');
-    }).catch(function(){say('err','err')}).finally(function(){send.disabled=false});
+    var tp=topic().getAttribute('data-en');
+    var id='MS-'+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+    var subject='['+id+'] '+tp+' — '+n;
+    var info='Ticket: '+id+'\nTopic: '+tp+'\nLanguage: '+(he()?'Hebrew':'English')+'\nBrowser: '+navigator.userAgent;
+    send.disabled=true;out.textContent='';out.className='status';
+    // index.html?fs=1 sends through the backup service only (to confirm it once, or to test it)
+    (/[?&]fs=1/.test(location.search)?Promise.reject():post('https://api.web3forms.com/submit',{access_key:KEY,subject:subject,from_name:'My Subscriptions website',name:n,email:m,replyto:m,message:x,details:info,botcheck:''}))
+    .catch(function(){return post(FS,{_subject:subject,_template:'table',_captcha:'false',_replyto:m,name:n,email:m,message:x,details:info,_honey:''})})
+    .then(function(){
+      last=Date.now();try{localStorage.setItem('supLast',last)}catch(e){}
+      document.getElementById('ticket').textContent=id;f.hidden=true;done.hidden=false;done.focus();f.reset();count();showTip();
+    },function(){
+      // Both services failed: open the visitor's email app with everything filled in
+      location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(x+'\n\n— '+n+' ('+m+')\n\n'+info);
+      say('mail','ok');
+    }).finally(function(){send.disabled=false});
   });
+  document.getElementById('again').addEventListener('click',function(){done.hidden=true;f.hidden=false;out.textContent='';f.name.focus();});
 })();
 </script>
 </body>
