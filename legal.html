@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <!-- Until the app is launched: keep the site out of search results. Remove this line at launch. -->
@@ -11,9 +11,10 @@
 <meta name="darkreader-lock">
 <title>המנויים שלי · My Subscriptions: פרטיות, תנאי שימוש ונגישות</title>
 <meta name="description" content="Privacy Policy, Terms of Use and Accessibility Statement of the My Subscriptions app.">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();</script>
 <style>
-:root{color-scheme:light dark;--bg:#f5f6fa;--card:#fff;--text:#1b1d2a;--muted:#5b6075;--accent:#5b3df5;--line:#e3e5ee}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0b14;--card:#161828;--text:#eef0f7;--muted:#a3a8bf;--accent:#a996ff;--line:#2a2d42}}
+:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--text:#1b1d2a;--muted:#5b6075;--accent:#5b3df5;--line:#e3e5ee}
+[data-theme=dark]{color-scheme:dark;--bg:#0a0b14;--card:#161828;--text:#eef0f7;--muted:#a3a8bf;--accent:#a996ff;--line:#2a2d42}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 header{padding:28px 20px 8px;text-align:center}
@@ -78,6 +79,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px}
 </ul>
 <h3>5. רכישות</h3>
 <p>הפרימיום נרכש דרך Google Play. Google מעבדת את התשלום, ואנחנו לא מקבלים את פרטי הכרטיס שלך. האפליקציה מקבלת מ־Google רק אם יש לך רכישה פעילה, כדי לפתוח את הפרימיום.</p>
+<h3>5א. פניות לתמיכה</h3>
+<p>אם כתבת לנו במייל או בטופס התמיכה באתר, אנחנו מקבלים את השם, כתובת המייל וההודעה, ומשתמשים בהם רק כדי לענות לך. אנחנו שומרים פניות עד שנתיים ואז מוחקים אותן, אלא אם ביקשת למחוק קודם.</p>
 <h3>6. טביעת אצבע, זיהוי פנים ונעילת מסך</h3>
 <p>אם הפעלת נעילת אפליקציה, Android בודק את טביעת האצבע, הפנים או נעילת המסך. האפליקציה מקבלת רק &quot;נפתח&quot; או &quot;לא נפתח&quot;. המידע הביומטרי שלך לא יוצא מהמערכת המאובטחת של Android ואף פעם לא זמין לאפליקציה.</p>
 <h3>7. התראות, ווידג&#x27;טים והקראה בקול</h3>
@@ -96,6 +99,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px}
 <li>Google Play: רכישות.</li>
 <li>Google ML Kit: זיהוי טקסט בטלפון (מידע אבחוני כמו בסעיף 2).</li>
 <li>Frankfurter (frankfurter.dev): שערי מטבע ציבוריים (לא נשלח מידע אישי).</li>
+<li>Web3Forms: מעביר למייל שלנו הודעות שנשלחו בטופס התמיכה באתר. הוא מקבל את מה שכתבת בטופס (שם, מייל, נושא והודעה) ושומר אותו עד 30 יום.</li>
 </ul>
 <p>Google עשויה לעבד מידע במדינות אחרות, כולל ארצות הברית, עם אמצעי הגנה כמו הסעיפים החוזיים התקניים של הנציבות האירופית. כשאתה בוחר לשתף משהו בעצמך (תמונת קבלה, קובץ גיבוי, מייל ביטול), הוא נשלח רק לאפליקציה או לאדם שבחרת.</p>
 <h3>9א. על איזה בסיס (בסיס חוקי)</h3>
@@ -243,6 +247,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px}
 </ul>
 <h3>5. Purchases</h3>
 <p>Premium is bought through Google Play. Google processes the payment; we never receive your card details. The app receives from Google only whether you have an active purchase, to unlock Premium.</p>
+<h3>5a. Support messages</h3>
+<p>If you write to us by email or through the support form on our website, we receive your name, email address and message, and use them only to answer you. We keep support messages for up to 2 years and then delete them, unless you ask us to delete them sooner.</p>
 <h3>6. Fingerprint, face and screen lock</h3>
 <p>If you turn on app lock, Android checks your fingerprint, face or screen lock. The app only receives &quot;unlocked&quot; or &quot;not unlocked&quot;. Your biometric data never leaves Android&#x27;s secure system and is never available to the app.</p>
 <h3>7. Notifications, widgets and spoken reminders</h3>
@@ -261,6 +267,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:12px}
 <li>Google Play: purchases.</li>
 <li>Google ML Kit: on-phone text recognition (diagnostics as in section 2).</li>
 <li>Frankfurter (frankfurter.dev): public exchange rates (no personal data is sent).</li>
+<li>Web3Forms: delivers messages sent through the support form on our website to our email. It receives what you type in the form (name, email, topic, message) and keeps it for up to 30 days.</li>
 </ul>
 <p>Google may process data in other countries, including the United States, under safeguards such as the European Commission&#x27;s Standard Contractual Clauses. When you choose to share something yourself (a receipt picture, a backup file, a cancellation e-mail), it goes only to the app or person you pick.</p>
 <h3>9a. Why we may use it (legal bases)</h3>

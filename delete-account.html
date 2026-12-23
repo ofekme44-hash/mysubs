@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <!-- Until the app is launched: keep the site out of search results. Remove this line at launch. -->
@@ -10,9 +10,10 @@
 <meta name="supported-color-schemes" content="light dark">
 <meta name="darkreader-lock">
 <title>מחיקת חשבון · Delete your account · My Subscriptions</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();</script>
 <style>
-:root{color-scheme:light dark;--bg:#f5f6fa;--card:#fff;--text:#1b1d2a;--muted:#5b6075;--accent:#5b3df5;--line:#e3e5ee}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0b14;--card:#161828;--text:#eef0f7;--muted:#a3a8bf;--accent:#a996ff;--line:#2a2d42}}
+:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--text:#1b1d2a;--muted:#5b6075;--accent:#5b3df5;--line:#e3e5ee}
+[data-theme=dark]{color-scheme:dark;--bg:#0a0b14;--card:#161828;--text:#eef0f7;--muted:#a3a8bf;--accent:#a996ff;--line:#2a2d42}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
 article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
