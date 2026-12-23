@@ -108,7 +108,7 @@ body{overflow-x:hidden}
 .c3{background:linear-gradient(135deg,#0ea5e9,#22c55e);left:-10px;bottom:20px;width:180px;height:112px;animation:float3 9s ease-in-out infinite}
 @keyframes float1{0%,100%{transform:translateZ(110px) rotateX(18deg) rotateY(-24deg) rotateZ(-8deg) translateY(0)}50%{transform:translateZ(130px) rotateX(12deg) rotateY(-14deg) rotateZ(-4deg) translateY(-18px)}}
 @keyframes float2{0%,100%{transform:translateZ(150px) rotateX(-10deg) rotateY(26deg) rotateZ(9deg) translateY(0)}50%{transform:translateZ(120px) rotateX(-4deg) rotateY(18deg) rotateZ(5deg) translateY(16px)}}
-@keyframes float3{0%,100%{transform:translateZ(80px) rotateX(24deg) rotateY(14deg) rotateZ(-14deg) translateY(0)}50%{transform:translateZ(100px) rotateX(16deg) rotateY(24deg) rotateZ(-10deg) translateY(-12px)}}
+@keyframes float3{0%,100%{transform:translateZ(170px) rotateX(20deg) rotateY(8deg) rotateZ(-12deg) translateY(0)}50%{transform:translateZ(190px) rotateX(14deg) rotateY(14deg) rotateZ(-9deg) translateY(-12px)}}
 @keyframes sheen{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .coin{position:absolute;width:58px;height:58px;transform-style:preserve-3d;animation:spin 6s linear infinite}
 .coin span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 24px/1 system-ui,sans-serif;color:#7a5200;
@@ -501,7 +501,7 @@ body{overflow-x:hidden}
   // ---- Samsung Internet in dark mode: play a filmed copy of the scene, which it does not recolour ----
   function film(){
     if(!d.classList.contains('samsung'))return;
-    if(!matchMedia('(prefers-color-scheme: dark)').matches){d.classList.remove('sdark');return;}
+    // Samsung Internet's dark mode can't always be detected, so there the film is always used
     d.classList.add('sdark');var f=document.querySelector('.film'),l=he()?'he':'en';
     var still=matchMedia('(prefers-reduced-motion: reduce)').matches||st.motion;
     f.innerHTML=still?'<img src="hero-'+l+'.jpg" alt="">':'<video src="hero-'+l+'.mp4" poster="hero-'+l+'.jpg" autoplay muted loop playsinline disablepictureinpicture></video>';
