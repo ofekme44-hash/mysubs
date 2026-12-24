@@ -538,12 +538,17 @@ body{overflow-x:hidden}
   document.addEventListener('langchange',showTip);showTip();
   function count(){cnt.textContent=f.message.value.length+' / 5000'}
   f.message.addEventListener('input',count);count();
-  var T={he:{name:'נא לכתוב שם.',email:'נא לכתוב כתובת מייל תקינה.',msg:'ההודעה קצרה מדי (לפחות 10 תווים).',err:'לא הצלחנו לשלוח. בדוק את החיבור ונסה שוב, או כתוב ישירות ל־'+TO,soon:'רגע, נשלחה פנייה ממש עכשיו. אפשר לשלוח שוב בעוד דקה.',mail:'נפתחת תוכנת המייל שלך עם ההודעה. נשאר רק ללחוץ שליחה.'},
-         en:{name:'Please enter your name.',email:'Please enter a valid email address.',msg:'The message is too short (at least 10 characters).',err:'We couldn\'t send it. Check your connection and try again, or write to '+TO,soon:'A message was just sent. You can send another in a minute.',mail:'Your email app is opening with the message. Just press send.'}};
+  var T={he:{name:'נא לכתוב שם.',email:'נא לכתוב כתובת מייל תקינה באנגלית, למשל name@gmail.com',typo:'תיקנו טעות קטנה בכתובת. בדוק שהיא נכונה ולחץ שוב על שליחה.',msg:'ההודעה קצרה מדי (לפחות 10 תווים).',err:'לא הצלחנו לשלוח. בדוק את החיבור ונסה שוב, או כתוב ישירות ל־'+TO,soon:'רגע, נשלחה פנייה ממש עכשיו. אפשר לשלוח שוב בעוד דקה.',mail:'נפתחת תוכנת המייל שלך עם ההודעה. נשאר רק ללחוץ שליחה.'},
+         en:{name:'Please enter your name.',email:'Please enter a valid email address, e.g. name@gmail.com',typo:'We fixed a small typo in the address. Check it and press send again.',msg:'The message is too short (at least 10 characters).',err:'We couldn\'t send it. Check your connection and try again, or write to '+TO,soon:'A message was just sent. You can send another in a minute.',mail:'Your email app is opening with the message. Just press send.'}};
   function t(k){return T[he()?'he':'en'][k]}
+  // A real-looking address: English letters, digits and . _ % + - before the @, and a real domain after it
+  function okMail(v){return v.length<=120&&/^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,63})@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/.test(v)&&!/\.\.|\.@/.test(v)}
+  // Common slips in the big providers' names: offer the right one
+  var FIX={'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmal.com':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com','yahoo.co':'yahoo.com','icloud.co':'icloud.com','walla.co':'walla.co.il'};
+  function typo(v){var p=v.split('@'),d=(p[1]||'').toLowerCase();return FIX[d]?p[0]+'@'+FIX[d]:null}
   function say(k,cls){out.className='status '+(cls||'');out.textContent=t(k);}
   function post(url,data,ms){var c=('AbortController' in window)?new AbortController():null,tm=c&&setTimeout(function(){c.abort()},ms||8000);
-    return fetch(url,{method:'POST',keepalive:true,signal:c?c.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    return fetch(url,{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
     .finally(function(){if(tm)clearTimeout(tm)})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw 0;return j})})}
   var last=0;
@@ -552,7 +557,7 @@ body{overflow-x:hidden}
     e.preventDefault();
     var n=f.name.value.trim(),m=f.email.value.trim(),x=f.message.value.trim(),bad=null;
     [f.name,f.email,f.message].forEach(function(i){i.removeAttribute('aria-invalid')});
-    if(!n)bad=[f.name,'name'];else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))bad=[f.email,'email'];else if(x.length<10)bad=[f.message,'msg'];
+    if(!n)bad=[f.name,'name'];else if(!okMail(m))bad=[f.email,'email'];else if(typo(m)){f.email.value=typo(m);bad=[f.email,'typo'];}else if(x.length<10)bad=[f.message,'msg'];
     if(bad){bad[0].setAttribute('aria-invalid','true');say(bad[1],'err');bad[0].focus();return;}
     if(f.botcheck.checked)return;
     if(Date.now()-last<60000){say('soon','err');return;}
