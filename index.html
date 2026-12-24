@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <!-- Until the app is launched: keep the site out of search results. Remove this line at launch. -->
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
+<link rel="dns-prefetch" href="https://formsubmit.co">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The site has its own light and dark looks: browsers must not darken it on their own -->
 <meta name="color-scheme" content="light dark">
@@ -540,7 +542,9 @@ body{overflow-x:hidden}
          en:{name:'Please enter your name.',email:'Please enter a valid email address.',msg:'The message is too short (at least 10 characters).',err:'We couldn\'t send it. Check your connection and try again, or write to '+TO,soon:'A message was just sent. You can send another in a minute.',mail:'Your email app is opening with the message. Just press send.'}};
   function t(k){return T[he()?'he':'en'][k]}
   function say(k,cls){out.className='status '+(cls||'');out.textContent=t(k);}
-  function post(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  function post(url,data,ms){var c=('AbortController' in window)?new AbortController():null,tm=c&&setTimeout(function(){c.abort()},ms||8000);
+    return fetch(url,{method:'POST',keepalive:true,signal:c?c.signal:undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    .finally(function(){if(tm)clearTimeout(tm)})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!(j.success===true||j.success==='true'))throw 0;return j})})}
   var last=0;
   try{last=+localStorage.getItem('supLast')||0}catch(e){}
@@ -557,14 +561,16 @@ body{overflow-x:hidden}
     var subject='['+id+'] '+tp+' — '+n;
     var info='Ticket: '+id+'\nTopic: '+tp+'\nLanguage: '+(he()?'Hebrew':'English')+'\nBrowser: '+navigator.userAgent;
     send.disabled=true;out.textContent='';out.className='status';
-    // index.html?fs=1 sends through the backup service only (to confirm it once, or to test it)
-    (/[?&]fs=1/.test(location.search)?Promise.reject():post('https://api.web3forms.com/submit',{access_key:KEY,subject:subject,from_name:'My Subscriptions website',name:n,email:m,replyto:m,message:x,details:info,botcheck:''}))
-    .catch(function(){return post(FS,{_subject:subject,_template:'table',_captcha:'false',_replyto:m,name:n,email:m,message:x,details:info,_honey:''})})
-    .then(function(){
-      last=Date.now();try{localStorage.setItem('supLast',last)}catch(e){}
-      document.getElementById('ticket').textContent=id;f.hidden=true;done.hidden=false;done.focus();f.reset();count();showTip();
-    },function(){
-      // Both services failed: open the visitor's email app with everything filled in
+    // The thank-you screen appears at once, while the message is still on its way. In the rare case
+    // that both services fail, the form comes back and the visitor's email app opens with the message.
+    var saved={n:n,m:m,x:x,t:topic().value};
+    document.getElementById('ticket').textContent=id;f.hidden=true;done.hidden=false;done.focus();
+    last=Date.now();try{localStorage.setItem('supLast',last)}catch(e){}
+    (/[?&]fs=1/.test(location.search)?Promise.reject():post('https://api.web3forms.com/submit',{access_key:KEY,subject:subject,from_name:'My Subscriptions website',name:n,email:m,replyto:m,message:x,details:info,botcheck:''},7000))
+    .catch(function(){return post(FS,{_subject:subject,_template:'table',_captcha:'false',_replyto:m,name:n,email:m,message:x,details:info,_honey:''},9000)})
+    .then(function(){f.reset();count();showTip();},function(){
+      done.hidden=true;f.hidden=false;last=0;
+      f.name.value=saved.n;f.email.value=saved.m;f.message.value=saved.x;count();
       location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(x+'\n\n— '+n+' ('+m+')\n\n'+info);
       say('mail','ok');
     }).finally(function(){send.disabled=false});
