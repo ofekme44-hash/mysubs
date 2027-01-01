@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <!-- Until the app is launched: keep the site out of search results. Remove this line at launch. -->
 <meta name="robots" content="noindex, nofollow">
+<!-- Only this site and the two form services may run or load anything: an injected outside script is blocked -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://api.web3forms.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 <link rel="dns-prefetch" href="https://formsubmit.co">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -367,8 +370,8 @@ body{overflow-x:hidden}
     <details><summary>האפליקציה באמת חינמית?</summary><p>כן. כל התכונות הבסיסיות חינמיות וללא הגבלה. Premium הוא תוספת אופציונלית שכוללת טיפים אישיים לחיסכון וסיכום שנתי.</p></details>
     <details><summary>איפה נשמר המידע שלי?</summary><p>בטלפון שלך. אם תבחר להתחבר עם Google, המנויים נשמרים גם באזור פרטי בענן שרק החשבון שלך יכול לפתוח, כדי שיופיעו בכל המכשירים שלך. ההתחברות לא חובה.</p></details>
     <details><summary>האפליקציה מבטלת לי מנויים?</summary><p>לא. היא מזכירה לך לפני חיוב ומסבירה איך לבטל, אבל הביטול עצמו נעשה מול חברת השירות.</p></details>
-    <details><summary>איך מבטלים את Premium?</summary><p>ב־Google Play: תמונת הפרופיל › תשלומים ומינויים › מינויים › המנויים שלי › ביטול. אפשר גם מתוך האפליקציה: הגדרות › ניהול ב־Google Play. אם מבטלים במהלך 3 ימי הניסיון, לא תחויב.</p></details>
-    <details><summary>החלפתי טלפון. איך מעבירים את המנויים?</summary><p>בטלפון הישן: הגדרות › גיבוי ל־Google Drive. בטלפון החדש: הגדרות › שחזור. Premium חוזר לבד כשנכנסים לאותו חשבון Google.</p></details>
+    <details><summary>איך מבטלים את Premium?</summary><p>ב־Google Play: תמונת הפרופיל › תשלומים ומינויים › מינויים › המנויים שלי › ביטול. אפשר גם מתוך האפליקציה: הגדרות › חשבון ופרימיום › ניהול ב־Google Play. אם מבטלים במהלך 3 ימי הניסיון, לא תחויב.</p></details>
+    <details><summary>החלפתי טלפון. איך מעבירים את המנויים?</summary><p>בטלפון הישן: הגדרות › ייצוא וגיבוי › גיבוי ל־Google Drive. בטלפון החדש: הגדרות › ייצוא וגיבוי › שחזור. Premium חוזר לבד כשנכנסים לאותו חשבון Google.</p></details>
     <details><summary>יש גרסה לאייפון?</summary><p>כרגע האפליקציה זמינה לאנדרואיד בלבד.</p></details>
     <details><summary>איך יוצרים קשר?</summary><p>דרך <a href="#support">טופס התמיכה</a> בעמוד הזה, או במייל <a href="mailto:mysubs.support@gmail.com">mysubs.support@gmail.com</a>. אנחנו עונים בדרך כלל תוך כמה ימים. גם בקשות נגישות מתקבלים בכתובת הזו.</p></details>
   </div>
@@ -376,8 +379,8 @@ body{overflow-x:hidden}
     <details><summary>Is the app really free?</summary><p>Yes. All the essentials are free and unlimited. Premium is an optional upgrade with personal saving tips and a year in review.</p></details>
     <details><summary>Where is my data stored?</summary><p>On your phone. If you choose to sign in with Google, your subscriptions are also kept in a private cloud space only your account can open, so they show on all your devices. Signing in is optional.</p></details>
     <details><summary>Does the app cancel subscriptions for me?</summary><p>No. It reminds you before a charge and explains how to cancel, but you cancel with the service itself.</p></details>
-    <details><summary>How do I cancel Premium?</summary><p>In Google Play: your profile picture › Payments &amp; subscriptions › Subscriptions › My Subscriptions › Cancel. Or in the app: Settings › Manage in Google Play. Cancel within the 3-day trial and you won't be charged.</p></details>
-    <details><summary>I got a new phone. How do I move my subscriptions?</summary><p>On the old phone: Settings › Back up to Google Drive. On the new one: Settings › Restore. Premium comes back by itself with the same Google account.</p></details>
+    <details><summary>How do I cancel Premium?</summary><p>In Google Play: your profile picture › Payments &amp; subscriptions › Subscriptions › My Subscriptions › Cancel. Or in the app: Settings › Account &amp; Premium › Manage in Google Play. Cancel within the 3-day trial and you won't be charged.</p></details>
+    <details><summary>I got a new phone. How do I move my subscriptions?</summary><p>On the old phone: Settings › Export &amp; backup › Back up to Google Drive. On the new one: Settings › Export &amp; backup › Restore. Premium comes back by itself with the same Google account.</p></details>
     <details><summary>Is there an iPhone version?</summary><p>Not at the moment. The app is available for Android only.</p></details>
     <details><summary>How can I contact you?</summary><p>Use the <a href="#support">support form</a> on this page, or email <a href="mailto:mysubs.support@gmail.com">mysubs.support@gmail.com</a>. We usually reply within a few days. Accessibility requests are welcome at the same address.</p></details>
   </div>
@@ -428,17 +431,17 @@ body{overflow-x:hidden}
   <nav aria-label="Legal" data-l="en">
     <a href="legal.html#privacy-en">Privacy Policy</a><a href="legal.html#terms-en">Terms of Use</a><a href="legal.html#accessibility-en">Accessibility</a><a href="#faq">FAQ</a><a href="delete-account.html">Delete account</a><a href="#support">Contact</a>
   </nav>
-  <div>© 2026 Ofek Polak · Google Play and the Google Play logo are trademarks of Google LLC.</div>
+  <div>© 2026 Ofek Polak · Google Play and the Google Play logo are trademarks of Google LLC. Other service names belong to their owners; this app is not affiliated with them.</div>
 </footer>
 </div>
 <script>
 (function(){
   var root=document.documentElement;
-  function set(l){
+  function set(l,user){
     root.lang=l;root.dir=l==='he'?'rtl':'ltr';
     document.title=l==='he'?'המנויים שלי · My Subscriptions':'My Subscriptions · Track every subscription';
     document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
-    try{localStorage.setItem('lang',l)}catch(e){}
+    if(user){try{localStorage.setItem('lang',l)}catch(e){}}
     document.querySelectorAll('[data-he-label]').forEach(function(b){b.setAttribute('aria-label',b.getAttribute('data-'+l+'-label'))});
     document.querySelectorAll('option[data-he]').forEach(function(o){o.textContent=o.getAttribute('data-'+l)});
     document.dispatchEvent(new Event('langchange'));
@@ -447,7 +450,7 @@ body{overflow-x:hidden}
   var q=new URLSearchParams(location.search).get('lang');
   var nav=(navigator.language||'').toLowerCase();
   set(q==='en'||q==='he'?q:saved||(nav.startsWith('he')||nav.startsWith('iw')?'he':'en'));
-  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
 })();
 
 (function(){
@@ -478,7 +481,7 @@ body{overflow-x:hidden}
   // ---- Accessibility menu ----
   var btn=document.getElementById('a11yBtn'),pan=document.getElementById('a11y'),now=document.getElementById('szNow');
   var sizes=[1,1.15,1.3,1.5],st={};try{st=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){st={}}
-  function apply(){
+  function apply(user){
     ['contrast','motion','links','spacing'].forEach(function(k){
       if(st[k])d.setAttribute('data-'+k,'on');else d.removeAttribute('data-'+k);
       var o=pan.querySelector('[data-opt="'+k+'"]');o.setAttribute('aria-pressed',!!st[k]);});
@@ -487,13 +490,13 @@ body{overflow-x:hidden}
     document.getElementById('szDown').disabled=z<=sizes[0];document.getElementById('szUp').disabled=z>=sizes[sizes.length-1];
     if(st.motion){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});var v=document.querySelector('.film video');if(v)v.pause();}
     else{var v2=document.querySelector('.film video');if(v2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v2.play().catch(function(){});}
-    save('a11y',JSON.stringify(st));
+    if(user===true)save('a11y',JSON.stringify(st));
   }
-  function size(dir){var i=sizes.indexOf(st.size||1);if(i<0)i=0;i=Math.max(0,Math.min(sizes.length-1,i+dir));st.size=sizes[i];apply();}
+  function size(dir){var i=sizes.indexOf(st.size||1);if(i<0)i=0;i=Math.max(0,Math.min(sizes.length-1,i+dir));st.size=sizes[i];apply(true);}
   document.getElementById('szUp').addEventListener('click',function(){size(1)});
   document.getElementById('szDown').addEventListener('click',function(){size(-1)});
-  pan.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){var k=o.dataset.opt;st[k]=!st[k];apply();})});
-  document.getElementById('a11yReset').addEventListener('click',function(){st={};apply();});
+  pan.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){var k=o.dataset.opt;st[k]=!st[k];apply(true);})});
+  document.getElementById('a11yReset').addEventListener('click',function(){st={};apply(true);});
   function open(v){pan.hidden=!v;btn.setAttribute('aria-expanded',v);if(v)document.getElementById('a11y-h').focus();}
   btn.addEventListener('click',function(){open(pan.hidden)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden){open(false);btn.focus();}});
@@ -526,9 +529,9 @@ body{overflow-x:hidden}
   var TIPS={
    question:['❓','לפני ששולחים','Before you write','אולי התשובה כבר מחכה ב<a href="#faq">שאלות הנפוצות</a>.','The answer may already be in the <a href="#faq">FAQ</a>.'],
    bug:['🛠️','שווה לנסות קודם','Worth trying first','לעדכן את האפליקציה ב־Google Play ולפתוח אותה מחדש. אם זה לא עזר, ספר לנו מה קרה.','Update the app in Google Play and reopen it. If that doesn\'t help, tell us what happened.'],
-   reminders:['🔔','רוב הבעיות נפתרות כאן','Most issues are fixed here','באפליקציה: הגדרות › בריאות התזכורות. שם רואים אם ההתראות או חיסכון הסוללה חוסמים תזכורות.','In the app: Settings › Reminder health shows if notifications or battery saving block reminders.'],
+   reminders:['🔔','רוב הבעיות נפתרות כאן','Most issues are fixed here','באפליקציה: הגדרות › תזכורות. אם משהו חוסם תזכורות, מופיעה שם (וגם בראש ההגדרות) אזהרה צהובה עם כפתור תיקון. שם רואים אם ההתראות או חיסכון הסוללה חוסמים תזכורות.','In the app: Settings › Reminder health shows if notifications or battery saving block reminders.'],
    billing:['💳','ביטול או שחזור Premium','Cancel or restore Premium','ביטול: Google Play › תשלומים ומינויים › מינויים. שחזור: באפליקציה, מסך Premium › שחזור רכישות.','Cancel: Google Play › Payments & subscriptions › Subscriptions. Restore: in the app, Premium › Restore purchases.'],
-   account:['👤','מחיקת חשבון','Deleting your account','אפשר למחוק בעצמך: הגדרות › חשבון › מחיקת חשבון, או ב<a href="delete-account.html">דף מחיקת החשבון</a>.','You can do it yourself: Settings › Account › Delete account, or on the <a href="delete-account.html">delete account page</a>.'],
+   account:['👤','מחיקת חשבון','Deleting your account','אפשר למחוק בעצמך: הגדרות › חשבון ופרימיום › מחיקת החשבון, או ב<a href="delete-account.html">דף מחיקת החשבון</a>.','You can do it yourself: Settings › Account &amp; Premium › Delete account, or on the <a href="delete-account.html">delete account page</a>.'],
    privacy:['🔒','איזה מידע נשמר','What we keep','הכול מפורט ב<a href="legal.html#privacy-iw">מדיניות הפרטיות</a>.','It\'s all in the <a href="legal.html#privacy-en">Privacy Policy</a>.'],
    accessibility:['♿','נגישות','Accessibility','ספר לנו מה קשה לך להשתמש בו, ונשפר. גם <a href="legal.html#accessibility-iw">הצהרת הנגישות</a> כאן.','Tell us what\'s hard to use and we\'ll improve it. See also the <a href="legal.html#accessibility-en">accessibility statement</a>.'],
    idea:['💡','אנחנו אוהבים רעיונות','We love ideas','כל רעיון נקרא. רעיונות טובים נכנסים לגרסאות הבאות.','Every idea is read, and good ones make it into future versions.']};
